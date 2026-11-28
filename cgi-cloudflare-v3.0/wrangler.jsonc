@@ -1,0 +1,24 @@
+{
+  "name": "cgi-andaluciarp",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "durable_objects": { "bindings": [{ "name": "CGI", "class_name": "CGI" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CGI"] }],
+  "observability": { "enabled": true }
+  // Si te quedas sin acceso a la cuenta dev: añade  "vars": { "DEV_RESET": "1" }  , despliega, entra, y quítalo.
+  //
+  // COPIAS EXTERNAS DIARIAS A R2 (OPCIONAL, desactivado). Las copias internas diarias ya funcionan sin configurar nada.
+  // Para guardar además una copia fuera de la base de datos: 1) npx wrangler r2 bucket create cgi-backups
+  // 2) quita las // del principio de la línea de abajo (ya lleva la coma delante)   3) npx wrangler deploy
+  // , "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "cgi-backups" }]
+  //
+  // PDF DE LOS INFORMES EN R2 (OPCIONAL, desactivado). Sin esto, los PDF (máx. 10 MB cada uno) se guardan dentro de la base de datos y todo funciona igual.
+  // Con R2 los PDF se guardan fuera de la base de datos (recomendado si vas a subir muchos). Para activarlo:
+  // 1) Activa R2 en el panel de Cloudflare (R2 Object Storage)   2) npx wrangler r2 bucket create cgi-pdfs
+  // 3) quita las // del principio de la línea de abajo (ya lleva la coma delante)   4) npx wrangler deploy
+  // , "r2_buckets": [{ "binding": "PDFS", "bucket_name": "cgi-pdfs" }]
+  // Si activas también las copias externas de arriba, usa UN SOLO r2_buckets con los dos:
+  // , "r2_buckets": [{ "binding": "BACKUPS", "bucket_name": "cgi-backups" }, { "binding": "PDFS", "bucket_name": "cgi-pdfs" }]
+}
