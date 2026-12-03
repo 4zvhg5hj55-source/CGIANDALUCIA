@@ -1,0 +1,22 @@
+PORTAL RETIRADO — aviso «Portal no disponible» para la web antigua
+====================================================================
+Es una sola página (index.html) con el mismo aspecto que el inicio de la CGI: el panel azul con el escudo y la placa del CNP igual,
+y a la derecha, en lugar de «Iniciar sesión», el aviso de que el portal ya no está disponible. Se adapta sola al modo claro/oscuro
+del dispositivo y al móvil. No lleva scripts ni carga nada de fuera (las imágenes van dentro del propio archivo).
+
+CÓMO PONERLO EN LA WEB ANTIGUA
+------------------------------
+A) Si la web antigua es una página estática (Cloudflare Pages, GitHub Pages, Netlify…):
+   1. Borra todos sus archivos.
+   2. Sube index.html, 404.html y _headers de esta carpeta.
+   Así cualquier dirección (también las antiguas) muestra el aviso.
+
+B) Si la web antigua es una copia de la CGI en Cloudflare Workers (carpetas src/ y public/):
+   1. En public/ borra TODO y pon index.html, 404.html y _headers.
+   2. Sustituye src/worker.js por worker-cerrado.js (renómbralo a worker.js).
+   3. Despliega como siempre. NO toques el wrangler.jsonc de esa web.
+   Resultado: la página muestra el aviso y la API queda apagada (nadie puede entrar aunque tenga contraseña).
+   Los datos antiguos no se borran (quedan guardados e inaccesibles). Para borrarlos para siempre: panel de Cloudflare → ese Worker →
+   Ajustes → Eliminar (no se puede deshacer).
+
+IMPORTANTE: esto es para la web ANTIGUA. No lo pongas en la CGI actual (cgiandalucia) ni en la web de aspirantes (cgipublica).
